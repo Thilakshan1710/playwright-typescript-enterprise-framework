@@ -1,5 +1,7 @@
-﻿import { defineConfig, devices } from '@playwright/test';
-import { config } from './utils/env';
+﻿
+import { defineConfig, devices } from '@playwright/test';
+import { env } from './utils/env';
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -13,26 +15,27 @@ export default defineConfig({
   },
 
   reporter: [
-  ['list'],
-  ['html', { open: 'never' }],
-  [
-    'allure-playwright',
-    {
-      resultsDir: 'allure-results',
-      detail: true,
-      suiteTitle: true,
-      environmentInfo: {
-        framework: 'Playwright',
-        language: 'TypeScript',
-        node_version: process.version,
-        os: process.platform,
+    ['list'],
+    ['html', { open: 'never' }],
+    [
+      'allure-playwright',
+      {
+        resultsDir: 'allure-results',
+        detail: true,
+        suiteTitle: true,
+        environmentInfo: {
+          framework: 'Playwright',
+          language: 'TypeScript',
+          node_version: process.version,
+          os: process.platform,
+          test_environment: env.environment,
+        },
       },
-    },
+    ],
   ],
-],
 
   use: {
-    baseURL: config.baseURL,
+    baseURL: env.baseURL,
     headless: true,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -40,18 +43,25 @@ export default defineConfig({
     actionTimeout: 10000,
   },
 
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
-  ],
+ projects: [
+  {
+    name: 'chromium',
+    testIgnore: '**/api/**',
+    use: { ...devices['Desktop Chrome'] },
+  },
+  {
+    name: 'firefox',
+    testIgnore: '**/api/**',
+    use: { ...devices['Desktop Firefox'] },
+  },
+  {
+    name: 'webkit',
+    testIgnore: '**/api/**',
+    use: { ...devices['Desktop Safari'] },
+  },
+  {
+    name: 'api',
+    testMatch: '**/api/**/*.spec.ts',
+  },
+],
 });
