@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Playwright TypeScript Automation Framework.png" alt="Playwright TypeScript Enterprise Automation Framework" width="100%">
+</p>
+
 # Playwright TypeScript Enterprise Automation Framework
 
 A scalable test automation framework built using **Playwright and TypeScript**, demonstrating UI automation, API testing, reusable architecture, cross-browser execution, schema validation, reporting, and CI/CD integration.
