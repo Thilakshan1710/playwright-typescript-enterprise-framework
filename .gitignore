@@ -5,9 +5,13 @@ playwright/.cache/
 dist/
 coverage/
 
+
 .env
 .env.*
 !.env.example
 
 .DS_Store
 Thumbs.db
+
+allure-results/
+allure-report/

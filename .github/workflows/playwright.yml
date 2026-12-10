@@ -39,7 +39,27 @@ jobs:
         run: npm run typecheck
 
       - name: Execute Playwright tests
-        run: npm run test:${{ matrix.browser }}
+        run: "npm run test:${{ matrix.browser }}"
+
+      - name: Generate Allure report
+        if: always()
+        run: npm run allure:generate
+
+      - name: Upload Allure HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report-${{ matrix.browser }}
+          path: allure-report/
+          retention-days: 14
+
+      - name: Upload Allure raw results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.browser }}
+          path: allure-results/
+          retention-days: 14
 
       - name: Upload Playwright report
         if: always()
