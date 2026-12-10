@@ -13,9 +13,23 @@ export default defineConfig({
   },
 
   reporter: [
-    ['list'],
-    ['html', { outputFolder: 'playwright-report', open: 'never' }],
+  ['list'],
+  ['html', { open: 'never' }],
+  [
+    'allure-playwright',
+    {
+      resultsDir: 'allure-results',
+      detail: true,
+      suiteTitle: true,
+      environmentInfo: {
+        framework: 'Playwright',
+        language: 'TypeScript',
+        node_version: process.version,
+        os: process.platform,
+      },
+    },
   ],
+],
 
   use: {
     baseURL: config.baseURL,
