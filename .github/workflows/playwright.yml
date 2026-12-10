@@ -13,7 +13,7 @@ jobs:
   # Job 1: TypeScript Validation
   validate:
     name: TypeScript Validation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -36,7 +36,7 @@ jobs:
     name: ${{ matrix.browser }} UI Tests
     needs: validate
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     strategy:
       fail-fast: false
@@ -62,9 +62,14 @@ jobs:
       - name: Execute UI tests
         run: npm run test:${{ matrix.browser }}
 
-      - name: Generate Allure report
+            - name: Generate Allure report
         if: always()
-        run: npm run allure:generate
+        run: |
+          if [ -d allure-results ] && [ "$(find allure-results -type f | wc -l)" -gt 0 ]; then
+            npm run allure:generate
+          else
+            echo "No Allure results found; skipping report generation."
+          fi
 
       - name: Upload Allure HTML report
         if: always()
@@ -104,7 +109,7 @@ jobs:
     name: API Automation Tests
     needs: validate
     timeout-minutes: 15
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -122,9 +127,14 @@ jobs:
       - name: Execute API tests
         run: npm run test:api
 
-      - name: Generate Allure report
+            - name: Generate Allure report
         if: always()
-        run: npm run allure:generate
+        run: |
+          if [ -d allure-results ] && [ "$(find allure-results -type f | wc -l)" -gt 0 ]; then
+            npm run allure:generate
+          else
+            echo "No Allure results found; skipping report generation."
+          fi
 
       - name: Upload API Allure HTML report
         if: always()
