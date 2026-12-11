@@ -368,13 +368,13 @@ Planned improvements:
 ## 📊 Test Execution Reports
 
 ### Playwright HTML Report Overview
-[The Playwright HTML report displays 32 passed tests and no failed, flaky, or skipped tests. The open login.spec.ts section lists successful and unsuccessful SauceDemo login checks across Chromium, Firefox, and WebKit, including tags for smoke and regression. The report header reads All 32, Passed 32, Failed 0, Flaky 0, Skipped 0, and the page has a light gray interface with green checkmarks for completed tests.](screenshots/test-report-overview.png)
+![Test Report Overview](screenshots/test-report-overview.png)
 
 ### Passed Test Cases
-[Playwright HTML report showing a browser test results page with the API tests group expanded. Green checkmarks identify 11 passed JSONPlaceholder Posts API tests, including GET Retrieve a single post, POST Create a new post, PUT Update an entire post, PATCH Update selected post fields, and DELETE Delete a post. Response times appear beside each test; the page has a light gray background and an expanded api saucedemo-connectivity-tests spec below.](screenshots/passed-test-cases.png)
+![Passed Test Cases](screenshots/passed-test-cases.png)
 
 ### Test Execution Details
-[Playwright report showing a passed PATCH API test titled PATCH - Update selected post fields, with the request endpoint, 908 millisecond duration, test steps, and executed-in-worker status](screenshots/test-execution-details.png)
+![Test Execution Details](screenshots/test-execution-details.png)
 
 ## Author
 
