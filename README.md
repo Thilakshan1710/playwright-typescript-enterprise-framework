@@ -1,12 +1,33 @@
 <p align="center">
-  <img src="Playwright TypeScript Automation Framework.png" alt="Playwright TypeScript Enterprise Automation Framework" width="100%">
+  <img src="Playwright TypeScript Automation Framework.png" alt="Playwright TypeScript Enterprise Automation Framework banner presenting the project title and software test automation theme" width="100%">
 </p>
 
 # Playwright TypeScript Enterprise Automation Framework
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white" />
+  <img src="https://img.shields.io/badge/API_Testing-005571?logo=postman&logoColor=white" />
+</p>
+
+[![Playwright CI](https://github.com/Thilakshan1710/playwright-typescript-enterprise-framework/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/Thilakshan1710/playwright-typescript-enterprise-framework/actions/workflows/playwright.yml)
+
 A scalable test automation framework built using **Playwright and TypeScript**, demonstrating UI automation, API testing, reusable architecture, cross-browser execution, schema validation, reporting, and CI/CD integration.
 
 **Repository:** [playwright-typescript-enterprise-framework](https://github.com/Thilakshan1710/playwright-typescript-enterprise-framework)
+
+## ⭐ Project Highlights
+
+- End-to-end UI automation using Playwright and TypeScript.
+- API testing covering CRUD operations and negative scenarios.
+- Maintainable Page Object Model architecture.
+- Reusable fixtures and environment-based configuration.
+- Cross-browser testing with Chromium, Firefox, and WebKit.
+- JSON Schema validation using AJV.
+- Automated CI/CD execution using GitHub Actions.
+- HTML and Allure test reporting.
 
 ## Project Overview
 
