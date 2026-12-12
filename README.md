@@ -29,6 +29,34 @@ A scalable test automation framework built using **Playwright and TypeScript**, 
 - Automated CI/CD execution using GitHub Actions.
 - HTML and Allure test reporting.
 
+
+## 🏗️ Test Automation Framework Architecture
+
+```mermaid
+flowchart TD
+    A["GitHub Actions CI/CD"] --> B["Playwright Test Runner"]
+
+    B --> C["UI Test Specifications - tests/"]
+    B --> D["API Test Specifications - tests/api/"]
+
+    C --> E["Page Object Model - pages/"]
+    C --> F["Reusable Fixtures - fixtures/"]
+
+    D --> G["API Utilities - utils/api/"]
+    D --> H["JSON Schemas - test-data/schemas/"]
+
+    E --> I["Playwright Browser"]
+    F --> B
+    G --> B
+    H --> D
+
+    J["Environment Configuration"] --> B
+
+    B --> K["Test Results"]
+    K --> L["Playwright HTML Report"]
+    K --> M["Allure Report"]
+```
+
 ## Project Overview
 
 This project demonstrates a structured approach to modern software test automation, following reusable design principles and maintainable testing practices.
